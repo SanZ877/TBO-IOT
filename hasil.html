@@ -4,29 +4,50 @@
 <meta charset="utf-8">
 <meta http-equiv="refresh" content="1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hasil Transkripsi Hafalan</title>
+<title>Hasil Hafalan</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#fbfaf7; --ink:#1b1b1b; --muted:#777; --line:#dcd8cf; --marker:#8a6d2b;
+    --ok:#1a7f37; --bad:#c62828; --warn:#c77700;
     --ham_wasl:#8c8c8c; --laam_shamsiyah:#8c8c8c; --slnt:#8c8c8c; --madda_normal:#537fff;
     --madda_permissible:#4050ff; --madda_necessary:#000ebc; --madda_obligatory:#2144c1; --qalaqah:#dd0008;
     --ikhfa:#d500b7; --ikhfa_shafawi:#d500b7; --iqlab:#26bffd; --idgham_ghunnah:#169200;
     --idgham_wo_ghunnah:#169200; --idgham_shafawi:#58b800; --idgham_mutajanisayn:#a1a1a1;
     --idgham_mutaqaribayn:#a1a1a1; --ghunnah:#ff7e1e; }
   @media (prefers-color-scheme: dark) { :root { --bg:#15161a; --ink:#ecebe6; --muted:#9a9a9a;
-    --line:#33353b; --marker:#d4b25f; --ham_wasl:#a8a8a8; --laam_shamsiyah:#a8a8a8; --slnt:#a8a8a8;
+    --line:#33353b; --marker:#d4b25f; --ok:#3fb950; --bad:#ff6b6b; --warn:#f0a030;
+    --ham_wasl:#a8a8a8; --laam_shamsiyah:#a8a8a8; --slnt:#a8a8a8;
     --madda_normal:#7f9fff; --madda_permissible:#7a86ff; --madda_necessary:#6a78ff;
     --madda_obligatory:#6f8cf0; --qalaqah:#ff5a60; --ikhfa:#f04fd6; --ikhfa_shafawi:#f04fd6;
     --ghunnah:#ff9a4d; } }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,"Segoe UI",sans-serif; }
-  main { max-width:52rem; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
-  .info { direction:ltr; color:var(--muted); font-size:.9rem; margin:0 0 1rem; }
-  #hasil { font-family:"Amiri Quran","KFGQPC Uthmanic Hafs","Traditional Arabic","Scheherazade New",serif;
-    font-size:2.2rem; line-height:2.6; text-align:justify; padding:1rem 0; border-block:1px solid var(--line); }
+  main { max-width:54rem; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .info { direction:ltr; color:var(--muted); font-size:.9rem; margin:0 0 1rem; line-height:1.6; }
+  .arab, .blok, .raw { font-family:"Amiri Quran","KFGQPC Uthmanic Hafs","Traditional Arabic","Scheherazade New",serif; }
+  .blok { font-size:2.1rem; line-height:2.6; text-align:justify; padding:.4rem 0; border-bottom:1px solid var(--line); }
+  .blok.lama { opacity:.4; }
+  .label { direction:ltr; unicode-bidi:isolate; font-family:system-ui,sans-serif; font-size:.75rem; color:var(--muted);
+    border:1px solid var(--line); border-radius:4px; padding:0 .35rem; margin-inline-start:.5rem; vertical-align:middle; }
   .end { color:var(--marker); font-size:.8em; margin-inline:.15em; }
-  .tak { color:var(--muted); font-size:.7em; }
-  .pisah { display:block; height:.5rem; }
-  .kosong { direction:ltr; color:var(--muted); font-family:system-ui,sans-serif; font-size:1rem; }
+  .tak { color:var(--muted); font-size:.65em; }
+  .raw { direction:rtl; color:var(--muted); font-size:1.1rem; padding:.3rem 0; }
+  .salah { background:rgba(220,38,38,.2); box-shadow:inset 0 -2px 0 var(--bad); border-radius:5px; }
+  .lewat { box-shadow:inset 0 -2px 0 var(--warn); background:rgba(245,158,11,.15); border-radius:5px; }
+  .ragu { border-bottom:2px dotted var(--warn); }
+  .dengar { color:var(--bad); font-size:.45em; margin-inline:.2em; }
+  .verdict { direction:ltr; text-align:left; font-family:system-ui,sans-serif; font-size:.95rem; line-height:1.5; padding:.2rem 0 .4rem; }
+  .verdict .arab { direction:rtl; unicode-bidi:isolate; font-size:1.3rem; }
+  .verdict.benar { color:var(--ok); }
+  .verdict.salah { color:var(--bad); font-weight:600; }
+  .banner { direction:ltr; text-align:left; font-family:system-ui,sans-serif; font-weight:600; background:rgba(46,160,67,.18);
+    border-radius:8px; padding:.7rem 1rem; margin:.8rem 0; }
+  .kosong { direction:ltr; color:var(--muted); font-family:system-ui,sans-serif; }
+  #legenda { direction:ltr; text-align:left; margin-top:2rem; font-family:system-ui,sans-serif; }
+  #legenda h2 { font-size:1rem; margin:1rem 0 .5rem; }
+  #legenda ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)); gap:.4rem 1.2rem; }
+  #legenda li { display:flex; align-items:center; gap:.55rem; font-size:.9rem; }
+  .dot { width:.85rem; height:.85rem; border-radius:50%; flex:none; }
+  .sw { width:1.6rem; height:.9rem; border-radius:3px; flex:none; }
   tajweed.ham_wasl{color:var(--ham_wasl)} tajweed.laam_shamsiyah{color:var(--laam_shamsiyah)}
   tajweed.slnt{color:var(--slnt)} tajweed.madda_normal{color:var(--madda_normal)}
   tajweed.madda_permissible{color:var(--madda_permissible)} tajweed.madda_necessary{color:var(--madda_necessary)}
@@ -40,8 +61,30 @@
 </head>
 <body>
 <main>
-  <p class="info">Halaman ini diperbarui otomatis setiap detik selama hafalan.py berjalan. Terakhir: 14:27:36</p>
-  <section id="hasil"><span class="pisah"></span><span class="tak">يا</span> <span class="tak">غه</span> <span class="tak">من</span> <span class="tak">يرهين</span> بِسْمِ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّحْمَ<tajweed class=madda_normal>ـٰ</tajweed>نِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّح<tajweed class=madda_permissible>ِي</tajweed>مِ <span class="end">﴿١﴾</span> <span class="tak">محمد</span> <span class="tak">النرد</span> <span class="tak">علي</span> <span class="tak">المنتور</span> <span class="pisah"></span>بِسْمِ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّحْمَ<tajweed class=madda_normal>ـٰ</tajweed>نِ <span class="tak">رهيم</span> ٱلْحَمْدُ لِلَّهِ رَبِّ <tajweed class=ham_wasl>ٱ</tajweed>لْعَ<tajweed class=madda_normal>ـٰ</tajweed>لَم<tajweed class=madda_permissible>ِي</tajweed>نَ <span class="end">﴿٢﴾</span> <span class="tak">اجري</span> <span class="tak">اوتوماتيك</span> <span class="tak">نوبنر</span> <span class="tak">قال</span> </section>
+  <p class="info">Mode bebas: ayat dikenali otomatis dari bacaanmu<br>Halaman ini diperbarui otomatis tiap detik selama hafalan.py berjalan. Terakhir: 15:03:45</p>
+  <div class="blok"><span class="label">14:24</span> أَلَمْ تَرَ كَيْفَ ضَرَبَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ مَثَل<tajweed class=ikhafa>اً </div><div class="raw">الم تر كيف يا زريد ضدك ماوين</div><div class="blok"><span class="label">23:84</span> قُل لِّمَنِ <tajweed class=ham_wasl>ٱ</tajweed>لْأَرْضُ وَمَ<tajweed class=ikhafa>ن ف</tajweed>ِيه<tajweed class=madda_obligatory>َآ</tajweed> إِ<tajweed class=ikhafa>ن ك</tajweed>ُ<tajweed class=ikhafa>نت</tajweed>ُمْ تَعْلَم<tajweed class=madda_permissible>ُو</tajweed>نَ <span class="end">﴿٨٤﴾</span> <div class="verdict benar">&#10003; Ayat 23:84 benar</div></div><div class="blok"><span class="label">23:85</span> سَيَقُولُونَ </div><div class="raw">ما تعذرون يا سي المؤمنون لابرابا المؤمنون لابرابا</div>
+  <section id="legenda">
+    <h2>Arti warna huruf (hukum tajwid, dari teks mushaf)</h2>
+    <ul>
+      <li><span class="dot" style="background:var(--ham_wasl)"></span>Abu-abu: hamzah wasl, lam syamsiyah, huruf tidak dibaca</li>
+      <li><span class="dot" style="background:var(--madda_normal)"></span>Biru muda: mad thabi'i (2 harakat)</li>
+      <li><span class="dot" style="background:var(--madda_permissible)"></span>Biru: mad jaiz (2, 4, atau 6 harakat)</li>
+      <li><span class="dot" style="background:var(--madda_obligatory)"></span>Biru tua: mad wajib (4-5 harakat)</li>
+      <li><span class="dot" style="background:var(--madda_necessary)"></span>Biru paling tua: mad lazim (6 harakat)</li>
+      <li><span class="dot" style="background:var(--qalaqah)"></span>Merah: qalqalah</li>
+      <li><span class="dot" style="background:var(--ghunnah)"></span>Oranye: ghunnah</li>
+      <li><span class="dot" style="background:var(--ikhfa)"></span>Ungu: ikhfa'</li>
+      <li><span class="dot" style="background:var(--iqlab)"></span>Biru langit: iqlab</li>
+      <li><span class="dot" style="background:var(--idgham_ghunnah)"></span>Hijau: idgham</li>
+    </ul>
+    <h2>Arti penanda hasil bacaan</h2>
+    <ul>
+      <li><span class="sw" style="background:rgba(220,38,38,.35)"></span>Latar merah: kata salah (kata kecil di sebelahnya = yang terdengar)</li>
+      <li><span class="sw" style="background:rgba(245,158,11,.35)"></span>Latar kuning: kata terlewat</li>
+      <li><span class="sw" style="border-bottom:2px dotted var(--warn)"></span>Garis titik: terdengar mirip tapi kurang yakin (tidak dihitung salah)</li>
+      <li><span class="sw" style="background:var(--line)"></span>Abu-abu kecil: kata terdengar yang tidak ada di ayat</li>
+    </ul>
+  </section>
 </main>
 <script>window.scrollTo(0, document.body.scrollHeight);</script>
 </body>
