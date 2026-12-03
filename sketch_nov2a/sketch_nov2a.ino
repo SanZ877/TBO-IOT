@@ -2,6 +2,13 @@
 #include <WiFiMulti.h>
 #include <WiFiUdp.h>
 #include <driver/i2s.h>
+#include "esp_eap_client.h"
+
+// KREDENSIAL WIFI KAMPUS (WPA2-Enterprise)
+const char* WIFI_SSID    = "UINSGD-Access";
+const char* EAP_IDENTITY = "1257050047@student.uinsgd.ac.id";
+const char* EAP_USERNAME = "1257050047@student.uinsgd.ac.id";
+const char* EAP_PASSWORD = "Z3QB5";
 
 // PINOUT I2S (INMP441)
 #define I2S_WS   15  // BIRU
@@ -18,9 +25,11 @@ WiFiMulti wifiMulti;
 WiFiUDP udpTx; // Mic ke Laptop (Port 8888)
 WiFiUDP udpRx; // Audio Laptop ke Buzzer (Port 8889)
 
-const char* udpAddress = "255.255.255.255"; 
+// Ganti dengan IP Wi-Fi laptop jika paket suara ketahan di Wi-Fi kampus (misal: "10.x.x.x")
+const char* udpAddress = "10.200.104.197"; 
 const int udpTxPort = 8888;
 const int udpRxPort = 8889;
+bool isCampusWifi = false;
 
 // Buffer UDP TX (Mic)
 #define UDP_PACKET_SAMPLES 512
@@ -51,19 +60,51 @@ void setup() {
   // -------------------------------------------
 
   // Auto-switch Multi-SSID
-  wifiMulti.addAP("L3", "sesipotret");
-  wifiMulti.addAP("WiFi_Kampus", "password_kampus");
-  wifiMulti.addAP("Redmi 10C", "ahsan999");
+  WiFi.disconnect(true);
+  WiFi.mode(WIFI_STA);
 
-  Serial.print("Menghubungkan ke Wi-Fi...");
-  while (wifiMulti.run() != WL_CONNECTED) {
-    if (millis() - lastBlinkTime >= 250) {
-      lastBlinkTime = millis();
-      ledState = !ledState;
-      digitalWrite(LED_PIN, ledState);
+  // Scan apakah UINSGD-Access tersedia di sekitar
+  int n = WiFi.scanNetworks();
+  for (int i = 0; i < n; i++) {
+    if (WiFi.SSID(i) == WIFI_SSID) {
+      isCampusWifi = true;
+      break;
     }
-    Serial.print(".");
-    delay(10); 
+  }
+  WiFi.scanDelete();
+
+  if (isCampusWifi) {
+    Serial.print("Menghubungkan ke Wi-Fi Kampus...");
+    esp_eap_client_set_identity((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
+    esp_eap_client_set_username((uint8_t *)EAP_USERNAME, strlen(EAP_USERNAME));
+    esp_eap_client_set_password((uint8_t *)EAP_PASSWORD, strlen(EAP_PASSWORD));
+    esp_wifi_sta_enterprise_enable();
+    WiFi.begin(WIFI_SSID);
+
+    while (WiFi.status() != WL_CONNECTED) {
+      if (millis() - lastBlinkTime >= 250) {
+        lastBlinkTime = millis();
+        ledState = !ledState;
+        digitalWrite(LED_PIN, ledState);
+      }
+      Serial.print(".");
+      delay(250);
+    }
+  } else {
+    // Cadangan Hotspot / Kosan
+    wifiMulti.addAP("L3", "sesipotret");
+    wifiMulti.addAP("Redmi 10C", "ahsan999");
+
+    Serial.print("Menghubungkan ke Hotspot...");
+    while (wifiMulti.run() != WL_CONNECTED) {
+      if (millis() - lastBlinkTime >= 250) {
+        lastBlinkTime = millis();
+        ledState = !ledState;
+        digitalWrite(LED_PIN, ledState);
+      }
+      Serial.print(".");
+      delay(10);
+    }
   }
 
   digitalWrite(LED_PIN, HIGH);
@@ -98,7 +139,9 @@ void setup() {
 }
 
 void loop() {
-  if (wifiMulti.run() != WL_CONNECTED) {
+  bool connected = isCampusWifi ? (WiFi.status() == WL_CONNECTED) : (wifiMulti.run() == WL_CONNECTED);
+
+  if (!connected) {
     if (millis() - lastBlinkTime >= 250) {
       lastBlinkTime = millis();
       ledState = !ledState;
