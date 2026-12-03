@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasil Transkripsi Hafalan</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fbfaf7; --ink:#1b1b1b; --muted:#777; --line:#dcd8cf; --marker:#8a6d2b;
+    --ham_wasl:#8c8c8c; --laam_shamsiyah:#8c8c8c; --slnt:#8c8c8c; --madda_normal:#537fff;
+    --madda_permissible:#4050ff; --madda_necessary:#000ebc; --madda_obligatory:#2144c1; --qalaqah:#dd0008;
+    --ikhfa:#d500b7; --ikhfa_shafawi:#d500b7; --iqlab:#26bffd; --idgham_ghunnah:#169200;
+    --idgham_wo_ghunnah:#169200; --idgham_shafawi:#58b800; --idgham_mutajanisayn:#a1a1a1;
+    --idgham_mutaqaribayn:#a1a1a1; --ghunnah:#ff7e1e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#15161a; --ink:#ecebe6; --muted:#9a9a9a;
+    --line:#33353b; --marker:#d4b25f; --ham_wasl:#a8a8a8; --laam_shamsiyah:#a8a8a8; --slnt:#a8a8a8;
+    --madda_normal:#7f9fff; --madda_permissible:#7a86ff; --madda_necessary:#6a78ff;
+    --madda_obligatory:#6f8cf0; --qalaqah:#ff5a60; --ikhfa:#f04fd6; --ikhfa_shafawi:#f04fd6;
+    --ghunnah:#ff9a4d; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,"Segoe UI",sans-serif; }
+  main { max-width:52rem; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .info { direction:ltr; color:var(--muted); font-size:.9rem; margin:0 0 1rem; }
+  #hasil { font-family:"Amiri Quran","KFGQPC Uthmanic Hafs","Traditional Arabic","Scheherazade New",serif;
+    font-size:2.2rem; line-height:2.6; text-align:justify; padding:1rem 0; border-block:1px solid var(--line); }
+  .end { color:var(--marker); font-size:.8em; margin-inline:.15em; }
+  .tak { color:var(--muted); font-size:.7em; }
+  .pisah { display:block; height:.5rem; }
+  .kosong { direction:ltr; color:var(--muted); font-family:system-ui,sans-serif; font-size:1rem; }
+  tajweed.ham_wasl{color:var(--ham_wasl)} tajweed.laam_shamsiyah{color:var(--laam_shamsiyah)}
+  tajweed.slnt{color:var(--slnt)} tajweed.madda_normal{color:var(--madda_normal)}
+  tajweed.madda_permissible{color:var(--madda_permissible)} tajweed.madda_necessary{color:var(--madda_necessary)}
+  tajweed.madda_obligatory{color:var(--madda_obligatory)} tajweed.qalaqah{color:var(--qalaqah)}
+  tajweed.ikhfa{color:var(--ikhfa)} tajweed.ikhfa_shafawi{color:var(--ikhfa_shafawi)}
+  tajweed.iqlab{color:var(--iqlab)} tajweed.idgham_ghunnah{color:var(--idgham_ghunnah)}
+  tajweed.idgham_wo_ghunnah{color:var(--idgham_wo_ghunnah)} tajweed.idgham_shafawi{color:var(--idgham_shafawi)}
+  tajweed.idgham_mutajanisayn{color:var(--idgham_mutajanisayn)} tajweed.idgham_mutaqaribayn{color:var(--idgham_mutaqaribayn)}
+  tajweed.ghunnah{color:var(--ghunnah)}
+</style>
+</head>
+<body>
+<main>
+  <p class="info">Halaman ini diperbarui otomatis setiap detik selama hafalan.py berjalan. Terakhir: 14:27:36</p>
+  <section id="hasil"><span class="pisah"></span><span class="tak">يا</span> <span class="tak">غه</span> <span class="tak">من</span> <span class="tak">يرهين</span> بِسْمِ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّحْمَ<tajweed class=madda_normal>ـٰ</tajweed>نِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّح<tajweed class=madda_permissible>ِي</tajweed>مِ <span class="end">﴿١﴾</span> <span class="tak">محمد</span> <span class="tak">النرد</span> <span class="tak">علي</span> <span class="tak">المنتور</span> <span class="pisah"></span>بِسْمِ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّحْمَ<tajweed class=madda_normal>ـٰ</tajweed>نِ <span class="tak">رهيم</span> ٱلْحَمْدُ لِلَّهِ رَبِّ <tajweed class=ham_wasl>ٱ</tajweed>لْعَ<tajweed class=madda_normal>ـٰ</tajweed>لَم<tajweed class=madda_permissible>ِي</tajweed>نَ <span class="end">﴿٢﴾</span> <span class="tak">اجري</span> <span class="tak">اوتوماتيك</span> <span class="tak">نوبنر</span> <span class="tak">قال</span> </section>
+</main>
+<script>window.scrollTo(0, document.body.scrollHeight);</script>
+</body>
+</html>
