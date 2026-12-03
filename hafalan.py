@@ -425,6 +425,16 @@ def proses_segmen(spoken):
 
     ev = sejajarkan(spoken, S["pos"])
     kual = kualitas(ev, spoken)
+    pos_pilih = S["pos"]
+    if S["target"] is None:
+        # mode bebas: bisa jadi kamu mengulang ayat terakhir (termasuk dengan sengaja salah),
+        # jadi coba juga cocokkan dari awal ayat itu dan pakai yang lebih cocok
+        v_last = next((x["v"] for x in reversed(BLOK) if x["tipe"] == "ayat"), None)
+        if v_last is not None and VSTART[v_last] != S["pos"]:
+            ev2 = sejajarkan(spoken, VSTART[v_last])
+            k2 = kualitas(ev2, spoken)
+            if k2 > kual:
+                ev, kual, pos_pilih = ev2, k2, VSTART[v_last]
     if S["target"]:
         noise = kual < KUALITAS_MIN and len(spoken) < 3
     else:
@@ -436,6 +446,9 @@ def proses_segmen(spoken):
             S.update(pos=None, pending=[], blok=None, gagal=0)
         return notif
     S["gagal"] = 0
+    if pos_pilih != S["pos"]:
+        S["pos"] = pos_pilih
+        S["blok"] = None
     if S["target"] is None:
         # mode bebas: loncat ke depan (melewati 2 kata atau lebih di awal) dianggap pindah posisi, bukan kesalahan
         lead = 0
@@ -616,8 +629,9 @@ def catat(notif):
 # ============================================================
 def pilih_target():
     print("Pilih mode:")
-    print("  - Langsung tekan Enter  = mode BEBAS (ayat dikenali otomatis)")
-    print("  - Atau ketik target hafalan, contoh:  112   atau   1   atau   2:255   atau   112:1-3")
+    print("  - UNTUK TES HAFALAN (disarankan): ketik target, contoh  112   atau   1   atau   2:255   atau   112:1-3")
+    print("    Bacaan yang salah pasti dinilai karena program tahu apa yang seharusnya kamu baca.")
+    print("  - Langsung tekan Enter = mode BEBAS (ayat dikenali otomatis, penilaian salah kurang tegas)")
     while True:
         t = input("Target: ").strip()
         if not t:
